@@ -1,0 +1,27 @@
+{
+  "language": "zh",
+  "showInTray": true,
+  "minimizeToTrayOnClose": true,
+  "useAppWindowControls": true,
+  "silentStartup": true,
+  "showProfileSwitcher": true,
+  "showProviderSearch": true,
+  "visibleApps": {
+    "claude": true,
+    "claude-desktop": false,
+    "codex": true,
+    "gemini": false,
+    "grokbuild": true,
+    "opencode": false,
+    "openclaw": false,
+    "hermes": false,
+    "pi": false,
+    "omp": false,
+    "mcode": false,
+    "kimi": false,
+    "dsh": true,
+    "agy": true,
+    "copilot": true,
+    "workbuddy": false
+  }
+}

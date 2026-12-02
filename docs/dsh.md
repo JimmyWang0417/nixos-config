@@ -6,7 +6,7 @@ DSH 的配置位于 `modules/programs/dsh/`。`modules/dsh.nix` 保留兼容入�
 
 `default.nix` 组合选项、运行时逻辑和插件清单。`options.nix` 保留公共接口 `orion.packages.dshPlugins`，类型仍为字符串列表，选项默认值为 `[]`；当前模块选择的 38 个插件由 `plugins/default.nix` 组合。
 
-`runtime.nix` 负责检查 DSH 是否已列入软件清单，并在 Home Manager 的 `writeBoundary` 之后运行协调脚本。实际处理位于 `reconcile-plugins.py`，避免把 Python 和 Nix 配置混在一个长表达式内。该模块安装插件，不自动启动 DSH web 会话或增加后台服务。
+`runtime.nix` 负责检查 DSH 是否已列入软件清单，并在 Home Manager 恢复私有配置后运行 `reconcile-plugins.py`。该模块安装插件，不自动启动 DSH web 会话或增加后台服务。
 
 ## 插件分组
 
@@ -39,6 +39,10 @@ DSH 的配置位于 `modules/programs/dsh/`。`modules/dsh.nix` 保留兼容入�
 
 插件版本由 dsh-market 后续管理，flake 不锁它们的 registry 版本。`nix flake update` 更新 Nix 输入，不能据此声称全部已安装插件也更新了。锁定的 DSH 与最新上游预览版差距见 [软件核对](unstable-migration.md)。当前使用的是 `dsh plugin` 命令，不能把独立的 dsh-market 误写成 `dsh market` 子命令。
 
+本机 Manjaro 的 `dsh-bin` 0.2.3-alpha.3 已在 `web` profile 追加并验证 36 个插件。当前 `dsh-ops` 的版本范围排除了 alpha.3，`dsh-our-free-model` 已退役。已运行的 Web 会话在下次启动时加载新增插件。
+
+新建 `web` profile 时，默认选择 Cordis。清单里的 QQ bot 默认关闭。已有 profile 使用自己的设置。网页搜索和抓取由 `dsh-free-search` 选择其运行时 provider。
+
 需要停用这套插件协调时，可在主机配置中使用：
 
 ```nix
@@ -49,6 +53,4 @@ orion.packages.dshPlugins = lib.mkForce [ ];
 
 ## 用户配置与凭据
 
-2026-11-22 检查时，本机没有设置 `DSH_HOME`，`~/.dsh`、`~/.config/dsh` 和 `~/.local/share/dsh` 均不存在。因此此次迁移可核实的是仓库里已有的插件选择和安装行为，没有声称已复制运行时 provider、模型选择、MCP 账号或插件个人设置，也没有编造默认值。
-
-这些分组不是 provider 设置或用户数据目录。以后出现可迁移的普通设置，应按真实 DSH 版本和文件格式单独建立配置模块，明确是否覆盖已有内容；账号、token、连接器登录信息与会话文件通过已有私有配置/sops 边界处理，不放进插件清单、公开 JSON 或 Nix store。
+Home Manager 在 DSH 缺少 `.credentials.yaml` 时，从加密归档恢复 DeepSeek API Key。DeepSeek 账号、连接器授权和会话在应用内重新登录。 [密钥与恢复](../secrets/README.md)

@@ -1,4 +1,5 @@
 {
+    "clangd.enable": false,
     "workbench.colorTheme": "Ayu Light",
     "gitlens.ai.model": "vscode",
     "gitlens.ai.vscode.model": "copilot:gpt-4o-mini",

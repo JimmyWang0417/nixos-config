@@ -12,6 +12,8 @@
     ./modules/shell/zsh.nix
     ./modules/apps/clash-verge.nix
     ./modules/apps/cc-switch.nix
+    ./modules/apps/token-monitor.nix
+    ./modules/apps/cursor-usage.nix
     ./modules/apps/keepassxc.nix
     ./modules/apps/botmux.nix
     ./modules/apps/openlogi.nix

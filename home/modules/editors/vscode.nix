@@ -74,6 +74,7 @@ in
         firefox-devtools.vscode-firefox-debug
         github.vscode-github-actions
         james-yu.latex-workshop
+        llvm-vs-code-extensions.vscode-clangd
         ms-ceintl.vscode-language-pack-zh-hans
         ms-python.isort
         ms-python.python

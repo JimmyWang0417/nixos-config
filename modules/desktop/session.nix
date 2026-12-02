@@ -7,6 +7,8 @@
 
   services.displayManager.sddm.enable = true;
   services.displayManager.sddm.wayland.enable = false;
+  # Disable the on-screen keyboard when the greeter focuses the password field.
+  services.displayManager.sddm.settings.General.InputMethod = "";
   services.displayManager.defaultSession = "plasma";
   services.displayManager.autoLogin = {
     enable = true;

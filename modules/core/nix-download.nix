@@ -12,6 +12,7 @@ let
   # https://mirrors.ustc.edu.cn/help/nix-channels.html
   # https://mirrors.tuna.tsinghua.edu.cn/help/nix-channels/
   officialCacheKey = "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=";
+  nurCacheKey = "jimmywang0417-nur.cachix.org-1:UmJMipmIcJixTilmupezIAoU9BcPIrpIlVLPKXB1WWM=";
 in
 {
   options.orion.nix.proxy = lib.mkOption {
@@ -42,11 +43,12 @@ in
 
   config = lib.mkMerge [
     (lib.mkIf nixCfg.chinaMirrors.enable {
-      # NixOS appends cache.nixos.org with mkAfter. mkForce keeps exactly
-      # chinaMirrors.substituters: USTC, TUNA, then the official cache.
+      # NixOS appends cache.nixos.org with mkAfter. Keep the configured order.
       nix.settings.substituters = lib.mkForce nixCfg.chinaMirrors.substituters;
-      # Append the official key. Do not mkForce trusted-public-keys.
-      nix.settings.extra-trusted-public-keys = [ officialCacheKey ];
+      nix.settings.extra-trusted-public-keys = [
+        officialCacheKey
+        nurCacheKey
+      ];
     })
 
     (lib.mkIf cfg.enable {

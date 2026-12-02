@@ -15,6 +15,7 @@ with pkgs;
   clash-verge-rev
   discord
   obsidian
+  (callPackage ../../../packages/token-monitor { })
   # Typora's launcher only forwards static extraFlags. It does not read
   # NIXOS_OZONE_WL. The same conditional flags as Qoder and Trae.
   (withOzone nurPkgs.typora)

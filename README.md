@@ -40,7 +40,7 @@ Dolphin 的中文位置标签，系统界面仍用中文；不覆盖个人书签
 
 ## 编辑器与应用配置
 
-[VS Code](docs/vscode.md)已有的主题、插件偏好和快捷键均已核对迁入，并补齐中文界面、HDL 格式化/编译、C/C++、Rust、中文 LaTeX 及 Java 路径。32 个当前可从 nixpkgs 声明的扩展纳入模块，其余本机扩展的限制逐项列在文档中。Python 环境和 npm 依赖继续由项目选择。
+[VS Code](docs/vscode.md)已有的主题、插件偏好和快捷键均已核对迁入，并补齐中文界面、HDL 格式化/编译、C/C++、Rust、中文 LaTeX 及 Java 路径。33 个可从 nixpkgs 声明的扩展纳入模块，其余本机扩展的限制逐项列在文档中。Python 环境和 npm 依赖继续由项目选择。
 
 [Neovim](docs/neovim.md) 保留 Coc、主题与键位，格式化、构建和运行按职责拆分；
 系统终端 `EDITOR=nvim`，图形文本默认应用仍是 Kate。
@@ -53,7 +53,7 @@ Konsole、Dolphin、Kate、btop、VLC、OBS、Discord、Heroic 的安全公开�
 QEMU/KVM 与固件路径。代理、客机准备和 Claude 登录由首次启动流程完成；
 不自动导入宿主凭据，也不随系统构建下载客机镜像。
 
-[DSH](docs/dsh.md)的插件分组、安装协调和更新机制独立。该主机没有可迁移的 DSH 运行目录，因此没有编造 provider、MCP 账号或个人插件设置。
+[DSH](docs/dsh.md)在本机 Manjaro 的 Web profile 中已安装 36 个插件。Orion 的 Home Manager 激活会为锁定的 DSH 版本协调声明的插件，账号与个人设置由用户目录管理。
 
 ## 私有配置
 
@@ -75,7 +75,7 @@ nix eval --impure --json --no-update-lock-file --file scripts/software-inventory
 
 检查覆盖来源与会话约束、中文输入、词库与归档安全、flake 和完整系统 derivation；资源检查实际构建并核对主题、光标、图标及壁纸。求值与资源检查不替代完整系统构建和真实硬件登录测试。
 
-只有在目标 NixOS 已安装并备好 age 私钥、确认硬件文件后，才使用 `nixos-rebuild`；入口说明见 [引导](docs/bootstrap.md)。这里不对当前 Manjaro 执行该操作。
+在目标 NixOS 上备好三组 age 私钥并确认硬件文件后，再执行 `nixos-rebuild`。 [密钥与恢复](secrets/README.md) · [引导](docs/bootstrap.md)
 
 继续阅读：[GRUB](docs/boot.md)、[字体](docs/fonts.md)、[软件与 NUR](docs/packages.md)。`inventory/` 中原始 Manjaro 扫描资料作为迁移历史保留，判断当前状态应以模块、最新版本审计和配置覆盖清单为准。
 

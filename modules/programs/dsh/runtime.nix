@@ -24,11 +24,17 @@ in
   # stays so dsh-market can update it. A Nix link: or file: spec is replaced.
   home-manager.users.jimmywang0417 = { lib, ... }: {
     config = lib.mkIf (config.orion.packages.dshPlugins != [ ] && dsh != null) {
-      home.activation.dshPlugins = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        export DSH=${dsh}/bin/dsh
-        export DSH_PLUGIN_NAMES=${lib.escapeShellArg (builtins.toJSON config.orion.packages.dshPlugins)}
-        ${pkgs.python3}/bin/python3 ${./reconcile-plugins.py}
-      '';
+      home.activation.dshPlugins =
+        lib.hm.dag.entryAfter
+          [
+            "writeBoundary"
+            "privateAppConfigs"
+          ]
+          ''
+            export DSH=${dsh}/bin/dsh
+            export DSH_PLUGIN_NAMES=${lib.escapeShellArg (builtins.toJSON config.orion.packages.dshPlugins)}
+            run ${pkgs.python3}/bin/python3 ${./reconcile-plugins.py}
+          '';
     };
   };
 }

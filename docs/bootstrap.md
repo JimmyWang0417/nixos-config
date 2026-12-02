@@ -2,9 +2,11 @@
 
 ## 作用
 
-`bootstrap/install.sh` 在已经装好的 NixOS 上、flake 还不能用的时候运行。它为这一次命令打开 `nix-command` 和 `flakes`，并把这两项追加进 `/etc/nix/nix.conf`。二进制缓存按中科大、清华、官方这个顺序写进本次命令的 `NIX_CONFIG`，并传给 `nixos-rebuild` 的 `--accept-flake-config` 和 `--option substituters`。公钥只通过 `extra-trusted-public-keys` 追加 `cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=`，不替换 Nix 原来信任的钥匙。`nix.conf` 里还没有中科大地址时，同样两行会追加进去。然后执行 `nixos-rebuild switch --flake <仓库>#orion`。flake 能用之后仍然用这条命令。
+`bootstrap/install.sh` 在已经装好的 NixOS 上、flake 还不能用的时候运行。它启用 `nix-command` 和 `flakes`，并将中科大、清华、官方和自有 NUR 的 Cachix 地址写进本次命令的 `NIX_CONFIG`，一并传给 `nixos-rebuild`。两个缓存公钥通过 `extra-trusted-public-keys` 追加。执行 `nixos-rebuild switch --flake <仓库>#orion` 后，系统模块会把同一组缓存地址和公钥写进 daemon 配置。
 
-flake 输入仍是锁住的 GitHub 修订。这里只改二进制缓存，不把 nixpkgs 地址换成镜像。
+flake 输入继续使用锁定的 GitHub 修订。公开 NUR 已收录 `jimmywang0417`。缓存当前按 NUR 仓库自己的 stable 输入发布，Orion 使用 unstable，只有 store 路径一致的构建才能命中。 [NUR 软件包](https://nur.nix-community.org/repos/jimmywang0417/) · [公开缓存](https://app.cachix.org/cache/jimmywang0417-nur)
+
+首次求值 `nur.repos.jimmywang0417` 时，NUR 的 GitHub ZIP 下载在已测的 Nix 版本上会遇到 `docs/接口.md` 的文件名解码错误。同一版本的 tar.gz 通过了索引哈希核对。Orion 现有自有软件包通过独立的 `github:` flake 输入正常求值。 [NUR 下载实现](https://github.com/nix-community/NUR/blob/408aff0fe020da2df06d4195c5db82b950126dc2/lib/repoSource.nix#L31-L37)
 
 ## 开关和默认值
 

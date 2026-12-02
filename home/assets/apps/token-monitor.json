@@ -1,0 +1,22 @@
+{
+  "hubMode": "local",
+  "windowBehavior": "normal",
+  "glassOpacity": 92,
+  "dashboardHeatmapMetric": "cost",
+  "dashboardFollowPeriodTabs": true,
+  "collectionMode": "live",
+  "collectionIntervalMs": 300000,
+  "historyEnabled": true,
+  "historyIntervalMs": 900000,
+  "sessionUsageArchiveEnabled": true,
+  "limitsEnabled": true,
+  "limitsRefreshMode": "fixed",
+  "limitsRefreshMs": 300000,
+  "limitProviders": "claude,codex,opencode,cursor,antigravity,grok,copilot,deepseek",
+  "showTrayIcon": true,
+  "trayMode": false,
+  "startAtLogin": false,
+  "automaticAppUpdates": false,
+  "currency": "USD",
+  "language": "auto"
+}

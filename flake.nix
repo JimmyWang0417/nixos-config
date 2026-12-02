@@ -8,9 +8,11 @@
       "https://mirrors.ustc.edu.cn/nix-channels/store"
       "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
       "https://cache.nixos.org/"
+      "https://jimmywang0417-nur.cachix.org"
     ];
     extra-trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "jimmywang0417-nur.cachix.org-1:UmJMipmIcJixTilmupezIAoU9BcPIrpIlVLPKXB1WWM="
     ];
   };
 
@@ -45,8 +47,7 @@
     # choosing unstable does not force applications onto upstream prereleases.
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    # NUR's master branch is a rename tombstone. Track main, and build the
-    # repos against the same unstable package set as the system.
+    # Track NUR's default branch and build its repos against system unstable.
     nur.url = "github:nix-community/NUR";
     nur.inputs.nixpkgs.follows = "nixpkgs-unstable";
 

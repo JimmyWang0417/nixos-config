@@ -7,8 +7,13 @@
 let
   autostartDesktop = name: text: "${pkgs.writeTextDir name text}/${name}";
   cfg = osConfig.orion.programs.ccSwitch;
+  seed = import ../../lib/seed-config.nix { inherit lib pkgs; };
 in
 lib.mkIf cfg.enable {
+  home.activation.ccSwitchPreferences = seed {
+    ".cc-switch/settings.json" = ../../assets/apps/cc-switch.json;
+  };
+
   xdg.autostart.enable = true;
   xdg.autostart.entries = [
     (autostartDesktop "cc-switch.desktop" ''

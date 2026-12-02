@@ -12,6 +12,8 @@ home-manager 启用 `programs.vscode`，包是 `pkgs.vscode`。`environment.syst
 
 本机 `~/.vscode/argv.json` 的 `locale = "zh-cn"` 此前遗漏，现由 `programs.vscode.argvSettings.locale` 声明，中文语言包仍在扩展列表里。没有复制 `crash-reporter-id`。
 
+2026-12-02 同步了本机新增的 clangd 扩展，并沿用 `"clangd.enable": false`。
+
 ## 开关和默认值
 
 `programs.vscode.enable = true`。`programs.vscode.package = pkgs.vscode`。扩展列表没有单独开关。`mutableExtensionsDir` 保持模块默认：只声明 default profile 时为 true，Nix 链接已映射的扩展。
@@ -44,7 +46,7 @@ LaTeX Workshop 使用`texliveSmall.withPackages` 在小型方案上增加 `latex
 
 ## 未办或不迁
 
-对照当前实际安装的 56 个扩展，32 个有锁定 unstable 的属性并已声明；下面 24 个没有对应属性，不自动复制本机扩展目录或打包未知 VSIX。需要单独补充时应核对发布来源与许可证。列表中的 `ericsonj.verilogformat` 已有上面的可用格式化替代路径。
+2026-11-22 核对的 24 个未映射扩展如下。后来新增的 clangd 已通过锁定的 nixpkgs 声明，使扩展总数增至 33 个。列表中的 `ericsonj.verilogformat` 已有上面的可用格式化替代路径。
 
 - `affenwiesel.matlab-formatter`
 - `atomgit-cloudenv.cannlabdevspace`

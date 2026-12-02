@@ -12,9 +12,9 @@
 
 DSH 结构、扩展与激活行为见 [DSH 文档](dsh.md)。DSH 独立在 `modules/programs/dsh/`，`modules/dsh.nix` 保留兼容入口。`plugins/default.nix` 按明确顺序组合 core、context、workbench、interaction、models、behavior、connectors、chat、reading、bibliography、writing、learning、slides 共十三组；38 个插件名称及安装次序保持不变。`options.nix` 保留公共接口 `orion.packages.dshPlugins`，`runtime.nix` 负责断言和 Home Manager 激活，`reconcile-plugins.py` 单独负责现有依赖与清单的协调，不在 Nix 表达式内嵌 Python。
 
-2026-11-22 检查时，本机 `DSH_HOME` 未设置，`~/.dsh`、`~/.config/dsh` 和 `~/.local/share/dsh` 均不存在，因此没有可迁入的普通运行时配置。这里声明已有的插件选择和安装行为；账号、provider 配置与令牌不写入仓库，也不在激活时覆盖用户随后创建的设置。
+DSH 的声明包括插件安装及新 Web profile 默认关闭 QQ bot 的偏好。账号、provider 私有配置和令牌由 DSH 在运行时管理。
 
-`deepseek-harness` 0.2.2-rc.3 没有 `dsh market` 子命令。GitHub 发布最新是 [0.2.2-rc.5](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.5)，nixpkgs-unstable 这份是 0.2.2-rc.3。官方 web 组合已经带文件树、终端、文档预览、网页搜索、轨迹和会话 token 统计，这些不写进插件列表。社区插件仍由 `dsh plugin --profile web add` 安装，不另装系统级 npm：`dshmarket`（dsh-market）、`dsh-context`（上下文构成，不压缩）、`dsh-cost-meter`（会话费用和订阅额度）、`dsh-auth-cookie-guard`（抬高请求头上限并清掉旧启动 cookie）、`dsh-connect-workbuddy`（本机 WorkBuddy；npm 上的 `dsh-workbuddy` 没有 bundle）、`@dmh2002/dsh-connect-qoder`（本机 Qoder）、`dsh-connect-trae`（本机 Trae）、`dsh-codex-connect`（ChatGPT 登录后的 Codex）、`dsh-btw`（侧问，不写主会话）、`@sputnikzaychik/dsh-qq-bot`（QQ 接到 DSH）、`dsh-our-free-model`（免登录的 Zen/Kilo 模型；包内 ZCode 渠道不单独当连接器）、`@michengai/dsh-pua`（验收循环，语气可关）、`dsh-soul`（人设，不是记忆）、`dsh-paper-insight`（论文到产品、沙箱和 PRD）、`dsh-thesis`（学位论文九阶段）。侧栏、论文、引文、Zotero、LaTeX 和学习插件的 id 与「开关和默认值」相同。Nix 不钉插件版本。
+Orion 锁定的 `deepseek-harness` 版本是 0.2.2-rc.3。本机 Manjaro 的 `dsh-bin` 是 0.2.3-alpha.3。官方 web 组合已经带文件树、终端、文档预览、网页搜索、轨迹和会话 token 统计，这些不写进插件列表。社区插件仍由 `dsh plugin --profile web add` 安装，不另装系统级 npm：`dshmarket`（dsh-market）、`dsh-context`（上下文构成，不压缩）、`dsh-cost-meter`（会话费用和订阅额度）、`dsh-auth-cookie-guard`（抬高请求头上限并清掉旧启动 cookie）、`dsh-connect-workbuddy`（本机 WorkBuddy；npm 上的 `dsh-workbuddy` 没有 bundle）、`@dmh2002/dsh-connect-qoder`（本机 Qoder）、`dsh-connect-trae`（本机 Trae）、`dsh-codex-connect`（ChatGPT 登录后的 Codex）、`dsh-btw`（侧问，不写主会话）、`@sputnikzaychik/dsh-qq-bot`（QQ 接到 DSH）、`dsh-our-free-model`（免登录的 Zen/Kilo 模型；包内 ZCode 渠道不单独当连接器）、`@michengai/dsh-pua`（验收循环，语气可关）、`dsh-soul`（人设，不是记忆）、`dsh-paper-insight`（论文到产品、沙箱和 PRD）、`dsh-thesis`（学位论文九阶段）。侧栏、论文、引文、Zotero、LaTeX 和学习插件的 id 与「开关和默认值」相同。Nix 不钉插件版本。
 
 ## Typora
 
@@ -34,6 +34,12 @@ DSH 结构、扩展与激活行为见 [DSH 文档](dsh.md)。DSH 独立在 `modu
 
 Typora 包、插件更新和包级构建检查由 nur-packages 的 GitHub Actions 维护；nixos-config 通过更新该输入修订接收更新，不另建一份 AUR 打包或插件更新脚本。
 
+## Token Monitor
+
+`packages/token-monitor/default.nix` 打包上游 Linux x86_64 AppImage，包含桌面入口和应用内置的 Tokscale。首次激活时从加密归档恢复 DeepSeek API Key，其他帐号在应用内登录。Home Manager 的 **Cursor Usage** 菜单项使用默认浏览器打开当前 X Subscription 的官方用量页。Token Monitor 自动读取新版 Cursor 登录的故障仍由上游跟踪。 [Token Monitor 发行版](https://github.com/Javis603/token-monitor/releases/tag/v0.102.1) · [Cursor 登录问题](https://github.com/Javis603/token-monitor/issues/1780)
+
+Home Manager 用本机的普通窗口、透明度 92、实时采集和额度选项初始化 `Token Monitor/settings.json`。额度包含 Cursor、DeepSeek 等本机启用的 8 个来源。Cursor 的默认偏好跟随系统配色，并始终显示用量摘要。应用可继续修改这些可写配置，登录信息和历史数据留在应用的本地状态中。
+
 ## 开关和默认值
 
 `orion.packages.unstable` 的类型是包列表，默认包含 `deepseek-harness`（命令 `dsh`）、`claude-code`、`codex`、`android-studio` 和 `openlogi`。所有条目直接来自全局 unstable `pkgs`，沿用系统的 `allowUnfree`，与用户服务引用一致。版本由 `flake.lock` 决定。`orion.packages.dshPlugins` 的类型是字符串列表，默认 `[]`。Orion 写下 `dshmarket`、`dsh-better-sidebar`、`dsh-context`、`dsh-cost-meter`、`dsh-auth-cookie-guard`、`dsh-skill-mcp-panel`、`dsh-genui`、`dsh-config-manager`、`dsh-ego-browser`、`dsh-free-search`、`dsh-ops`、`dsh-fast-mode`、`dsh-email`、`dsh-mobile`、`dsh-our-free-model`、`dsh-llm-retry-settings`、`@michengai/dsh-pua`、`dsh-soul`、`dsh-memory-palace`、`dsh-connect-workbuddy`、`@dmh2002/dsh-connect-qoder`、`dsh-connect-trae`、`dsh-codex-connect`、`dsh-btw`、`@sputnikzaychik/dsh-qq-bot`、`@ggboy123/dsh-paper-reader`、`dsh-paper-translator`、`dsh-paperdesk`、`dsh-paper-insight`、`dsh-cite`、`dsh-plugin-zotero`、`@fffangchenghao/dsh-latex-look`、`dsh-thesis`、`academic-research-skills-dsh`、`dsh-aha-tutor`、`dsh-study-coach`、`dsh-ai4scholar`、`dsh-slides`，不写版本。激活时若 `~/.dsh/profiles/web` 的依赖键和已保存 spec 里都没有这个名字，就执行 `dsh plugin --profile web add`。不在这份列表里的依赖会被移除。留下的 registry 依赖由 dsh-market 更新。
@@ -41,11 +47,12 @@ Typora 包、插件更新和包级构建检查由 nur-packages 的 GitHub Action
 ## 相关文件
 
 - `flake.nix` 的输入 `nixpkgs-unstable` 跟踪 `nixos-unstable`，修订由 `flake.lock` 锁定
-- `flake.nix`、`flake.lock` 的自有 `nur-packages` 输入：提供 Typora、Qoder CN 0.5.17（`qoder-cn`）、Trae CN 构建 2.3.105403（应用版本 3.4.22，`trae-cn`）、CC Switch 4.0.39（`cc-switch-no-quick-panel`）和主题包。国际版 Qoder 0.5.17 是同仓库的 `qoder`，不安装。国际版 Trae 仍是 `nur.repos.lonerOrz.trae`，不安装。WorkBuddy 5.6.2.40046327 用 `nur.repos.MCSeekeri.workbuddy`。没有安装 ZCode。DevEco Studio 由 `modules/programs/deveco.nix` 安装，下载和组装在 nur-packages。Orion 通过 `orion.programs.ccSwitch.package` 选择 NUR 的无快捷面板版。系统安装和 Home Manager 自启共用这个包选项，托盘原生菜单与加密数据库恢复沿用既有配置。
+- `flake.nix`、`flake.lock` 的自有 `nur-packages` 输入：提供 Typora、Qoder CN 0.5.21（`qoder-cn`）、Trae CN 构建 2.3.110868（`trae-cn`）、CC Switch 4.0.39（`cc-switch-no-quick-panel`）和主题包。国际版 Qoder 0.5.21 是同仓库的 `qoder`，不安装。国际版 Trae 仍是 `nur.repos.lonerOrz.trae`，不安装。WorkBuddy 5.11.6.44396970-0f347fd9 用 `nur.repos.MCSeekeri.workbuddy`。没有安装 ZCode。DevEco Studio 由 `modules/programs/deveco.nix` 安装，下载和组装在 nur-packages。Orion 通过 `orion.programs.ccSwitch.package` 选择 NUR 的无快捷面板版。系统安装和 Home Manager 自启共用这个包选项，托盘原生菜单与加密数据库恢复沿用既有配置。
 - `modules/packages.nix`：兼容入口
 - `modules/packages/default.nix`、`catalog.nix`、`catalog/`：模块与软件组组合
 - `modules/packages/options.nix`、`policy.nix`、`browsers.nix`、`gaming.nix`、`with-ozone.nix`：公共接口、兼容策略和应用行为
 - `modules/programs/dsh/`、`modules/dsh.nix`：DSH 插件分组、兼容接口与运行时安装
+- `home/modules/apps/cc-switch.nix`：在加密数据库恢复后初始化缺失的界面设置，包括中文、静默启动和可见应用。
 - `hosts/orion/default.nix`
 
 ## 未办或不迁

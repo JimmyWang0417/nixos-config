@@ -62,11 +62,10 @@ if ! conf_has_flakes "${NIX_CONFIG:-}"; then
 fi
 export NIX_CONFIG
 
-# 二进制缓存：中科大、清华、官方。代理还没起来时也用这一份。
-# extra-trusted-public-keys 只追加官方公钥，不替换 Nix 已经信任的钥匙。
+# 二进制缓存依次使用中科大、清华、官方和自有 NUR 的 Cachix。
 # 与 flake.nix 的 nixConfig、modules/core/nix-settings.nix 保持同一份列表。
-mirror_substituters="https://mirrors.ustc.edu.cn/nix-channels/store https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store https://cache.nixos.org/"
-mirror_key="cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+cache_substituters="https://mirrors.ustc.edu.cn/nix-channels/store https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store https://cache.nixos.org/ https://jimmywang0417-nur.cachix.org"
+cache_keys="cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= jimmywang0417-nur.cachix.org-1:UmJMipmIcJixTilmupezIAoU9BcPIrpIlVLPKXB1WWM="
 
 nix_config_add() {
   local line="$1"
@@ -80,8 +79,8 @@ nix_config_add() {
   fi
 }
 
-nix_config_add "substituters = ${mirror_substituters}"
-nix_config_add "extra-trusted-public-keys = ${mirror_key}"
+nix_config_add "substituters = ${cache_substituters}"
+nix_config_add "extra-trusted-public-keys = ${cache_keys}"
 nix_config_add "accept-flake-config = true"
 export NIX_CONFIG
 
@@ -107,7 +106,7 @@ fi
 if [[ "$nix_conf_text" != *"mirrors.ustc.edu.cn/nix-channels/store"* ]]; then
   sudo mkdir -p /etc/nix
   printf '\nsubstituters = %s\nextra-trusted-public-keys = %s\n' \
-    "$mirror_substituters" "$mirror_key" | sudo tee -a "$nix_conf" >/dev/null
+    "$cache_substituters" "$cache_keys" | sudo tee -a "$nix_conf" >/dev/null
 fi
 
 # 当前硬件文件是主机 orion 时，不用安装器生成的文件覆盖它。
@@ -149,10 +148,10 @@ rebuild=(
   --accept-flake-config
   --option
   substituters
-  "$mirror_substituters"
+  "$cache_substituters"
   --option
   extra-trusted-public-keys
-  "$mirror_key"
+  "$cache_keys"
   --extra-experimental-features
   "nix-command flakes"
 )

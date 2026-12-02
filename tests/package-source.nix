@@ -91,6 +91,8 @@ let
       !(config.environment.sessionVariables ? GTK_IM_MODULE)
       && !(config.environment.sessionVariables ? QT_IM_MODULE);
     sddmX11Preserved = !config.services.displayManager.sddm.wayland.enable;
+    sddmVirtualKeyboardDisabled =
+      (config.services.displayManager.sddm.settings.General.InputMethod or null) == "";
     primeOffloadPreserved =
       config.hardware.nvidia.prime.offload.enable
       && config.hardware.nvidia.prime.offload.enableOffloadCmd
