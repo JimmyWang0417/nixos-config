@@ -52,7 +52,9 @@
   orion.archives.ark.enable = true;
   orion.programs.ccSwitch = {
     enable = true;
-    package = inputs.nur-packages.packages.${pkgs.stdenv.hostPlatform.system}.cc-switch-no-quick-panel;
+    package = inputs.nur-packages.packages.${pkgs.stdenv.hostPlatform.system}.cc-switch.override {
+      enableLinuxQuickPanelByDefault = false;
+    };
   };
   orion.programs.claudeCage.enable = true;
   orion.fonts.windows.package = pkgs.nur.repos.chillcicada.ttf-ms-win10;

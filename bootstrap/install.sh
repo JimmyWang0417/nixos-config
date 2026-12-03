@@ -62,10 +62,10 @@ if ! conf_has_flakes "${NIX_CONFIG:-}"; then
 fi
 export NIX_CONFIG
 
-# 二进制缓存依次使用中科大、清华、官方和自有 NUR 的 Cachix。
+# 二进制缓存依次使用中科大、清华、官方和 jimmywang0417 的 Cachix。
 # 与 flake.nix 的 nixConfig、modules/core/nix-settings.nix 保持同一份列表。
-cache_substituters="https://mirrors.ustc.edu.cn/nix-channels/store https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store https://cache.nixos.org/ https://jimmywang0417-nur.cachix.org"
-cache_keys="cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= jimmywang0417-nur.cachix.org-1:UmJMipmIcJixTilmupezIAoU9BcPIrpIlVLPKXB1WWM="
+cache_substituters="https://mirrors.ustc.edu.cn/nix-channels/store https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store https://cache.nixos.org/ https://jimmywang0417.cachix.org"
+cache_keys="cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= jimmywang0417.cachix.org-1:xLqnaqyVcB5wWWKJnBgEoTFa+FiCBnj1LXnIvXzhPLY="
 
 nix_config_add() {
   local line="$1"

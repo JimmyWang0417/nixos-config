@@ -12,7 +12,7 @@ let
   # https://mirrors.ustc.edu.cn/help/nix-channels.html
   # https://mirrors.tuna.tsinghua.edu.cn/help/nix-channels/
   officialCacheKey = "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=";
-  nurCacheKey = "jimmywang0417-nur.cachix.org-1:UmJMipmIcJixTilmupezIAoU9BcPIrpIlVLPKXB1WWM=";
+  personalCacheKey = "jimmywang0417.cachix.org-1:xLqnaqyVcB5wWWKJnBgEoTFa+FiCBnj1LXnIvXzhPLY=";
 in
 {
   options.orion.nix.proxy = lib.mkOption {
@@ -47,7 +47,7 @@ in
       nix.settings.substituters = lib.mkForce nixCfg.chinaMirrors.substituters;
       nix.settings.extra-trusted-public-keys = [
         officialCacheKey
-        nurCacheKey
+        personalCacheKey
       ];
     })
 

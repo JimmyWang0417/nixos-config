@@ -180,11 +180,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796146709,
-        "narHash": "sha256-t3E7EH4t1bA6oyJkAkEo79bvzbrVZrgpzTesjCv4Ahs=",
+        "lastModified": 1796321407,
+        "narHash": "sha256-14E4clkkCXyNcB9BfRyZronTAowUizjmtVv+srj4i1s=",
         "owner": "JimmyWang0417",
         "repo": "nur-packages",
-        "rev": "70a27c0d2a2d78d6353c488d4507d3eadf18cd5b",
+        "rev": "ae116de582133df2096bf88857d92a9bc3c5c0be",
         "type": "github"
       },
       "original": {

@@ -47,12 +47,12 @@ Home Manager 用本机的普通窗口、透明度 92、实时采集和额度选�
 ## 相关文件
 
 - `flake.nix` 的输入 `nixpkgs-unstable` 跟踪 `nixos-unstable`，修订由 `flake.lock` 锁定
-- `flake.nix`、`flake.lock` 的自有 `nur-packages` 输入：提供 Typora、Qoder CN 0.5.21（`qoder-cn`）、Trae CN 构建 2.3.110868（`trae-cn`）、CC Switch 4.0.39（`cc-switch-no-quick-panel`）和主题包。国际版 Qoder 0.5.21 是同仓库的 `qoder`，不安装。国际版 Trae 仍是 `nur.repos.lonerOrz.trae`，不安装。WorkBuddy 5.11.6.44396970-0f347fd9 用 `nur.repos.MCSeekeri.workbuddy`。没有安装 ZCode。DevEco Studio 由 `modules/programs/deveco.nix` 安装，下载和组装在 nur-packages。Orion 通过 `orion.programs.ccSwitch.package` 选择 NUR 的无快捷面板版。系统安装和 Home Manager 自启共用这个包选项，托盘原生菜单与加密数据库恢复沿用既有配置。
+- `flake.nix`、`flake.lock` 的自有 `nur-packages` 输入：提供 Typora、Qoder CN 0.6.2（`qoder-cn`）、Trae CN 构建 2.3.110868（`trae-cn`）、CC Switch 4.0.40（`cc-switch`）和主题包。国际版 Qoder 0.6.2 是同仓库的 `qoder`，不安装。国际版 Trae 仍是 `nur.repos.lonerOrz.trae`，不安装。WorkBuddy 5.11.6.44396970-0f347fd9 用 `nur.repos.MCSeekeri.workbuddy`。没有安装 ZCode。DevEco Studio 由 `modules/programs/deveco.nix` 安装，下载和组装在 nur-packages。Orion 将 `cc-switch` 的 `enableLinuxQuickPanelByDefault` 设为 `false`，系统安装和 Home Manager 自启共用这个包。应用内保存的开关值优先。
 - `modules/packages.nix`：兼容入口
 - `modules/packages/default.nix`、`catalog.nix`、`catalog/`：模块与软件组组合
 - `modules/packages/options.nix`、`policy.nix`、`browsers.nix`、`gaming.nix`、`with-ozone.nix`：公共接口、兼容策略和应用行为
 - `modules/programs/dsh/`、`modules/dsh.nix`：DSH 插件分组、兼容接口与运行时安装
-- `home/modules/apps/cc-switch.nix`：在加密数据库恢复后初始化缺失的界面设置，包括中文、静默启动和可见应用。
+- `home/modules/apps/cc-switch.nix` 在加密数据库恢复后初始化缺失的界面设置，包括中文、静默启动和可见应用。
 - `hosts/orion/default.nix`
 
 ## 未办或不迁

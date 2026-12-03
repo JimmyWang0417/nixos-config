@@ -864,16 +864,16 @@
       "note": "字体包与回退/用户profile字体发现统一管理。"
     },
     {
-      "name": "cc-switch-no-quick-panel",
+      "name": "cc-switch",
       "versions": [
-        "4.0.39"
+        "4.0.40"
       ],
       "scopes": [
         "system"
       ],
       "status": "declared",
       "module": "modules/programs/cc-switch.nix",
-      "note": "Orion 选用无快捷面板版，系统包与 Home Manager 自启引用同一包；加密数据库仍按原规则初始化。"
+      "note": "系统安装和 Home Manager 自启共用 cc-switch。Orion 通过包参数默认关闭托盘快捷面板，应用内保存的选择优先。"
     },
     {
       "name": "clang-tools",
