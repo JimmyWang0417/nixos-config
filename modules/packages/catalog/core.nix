@@ -15,6 +15,7 @@ with pkgs;
   fastfetch
   fzf
   lsd
+  trash-cli
   neovim
   helix
   micro
