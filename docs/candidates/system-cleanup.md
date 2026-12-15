@@ -20,8 +20,8 @@ Coc 并清理 Syntastic 与重复 clangd 注册。Flatpak 已按用户后续确�
 5. **ModemManager / bolt**：前者管理蜂窝调制解调器，后者管理 Thunderbolt
    外设授权。只有确认不需要相应设备时才停用；当前没有足够证据认定硬件不存在。
    [ModemManager](https://modemmanager.org/)
-6. **登录自启**：CC Switch GUI 与 botmux 桥接可以按实际使用频率决定改为手动。
-   不推定每次登录都不需要它们，也不连带关闭用户已依赖的代理和设备管理。
+6. 如果很少在登录后立即使用 **CC Switch**，可以考虑改为手动启动图形界面。
+   保留现有代理和设备管理服务。
 7. **Neovim 插件生命周期**：以后可把可打包插件转入原生 Nix 插件管理，并把
    其余同步操作独立成显式命令。需要保留现有插件功能和 Coc 扩展，不能直接
    删除现有插件引导。用户指定的 elan/rustup stable 下载行为继续保留。

@@ -17,18 +17,17 @@
 | rclone-webdav | /run/secrets/rclone-webdav | 整份 rclone.conf。里面只有一个名为 webdav 的 remote，没有拆开 |
 | jetbrains-licenses | /run/secrets/jetbrains-licenses | JetBrains 的 *.key 和 plugin_*.license |
 | wps-license | /run/secrets/wps-license | WPS license2.dat |
-| botmux-bots | /run/secrets/botmux-bots | bots.json |
 | nm-connections | /run/secrets/nm-connections | NetworkManager 系统连接 |
 | cc-switch | /run/secrets/cc-switch | CC Switch 的 cc-switch.db |
 | dsh-credentials | /run/secrets/dsh-credentials | DSH 的 DeepSeek API Key |
 | token-monitor-credentials | /run/secrets/token-monitor-credentials | Token Monitor 的 DeepSeek API Key 槽位 |
 
-不入库：alder、crm、udf-http-range-proxy、keepassxc-unlock、verilog-format、xjtu-course-genius、xjtutoolbox、botmux 程序本身、animeko、EasyConnect、华为云会议、Anaconda、Grok Bot、Typora、Win10 字体。v2rayN 的 guiConfigs 也没有打进密文。
+alder、crm、udf-http-range-proxy、keepassxc-unlock、verilog-format、xjtu-course-genius、xjtutoolbox、animeko、EasyConnect、华为云会议、Anaconda、Grok Bot、Typora 和 Win10 字体均未入库。v2rayN 的 guiConfigs 也没有打进密文。
 
 ## 运行时恢复
 
 `modules/core/secrets.nix` 自动加载 `secrets/*.sops`。`home/modules/private/` 在用户服务重载前
-恢复 Clash、rclone、JetBrains、botmux、CC Switch、DSH 和 Token Monitor。公开偏好初始化排在恢复之后。
+恢复 Clash、rclone、JetBrains、CC Switch、DSH 和 Token Monitor。公开偏好初始化排在恢复之后。
 `home/fcitx5/` 单独恢复学习词库。root 服务 `orion-private-configs` 在
 NetworkManager 启动前恢复系统连接，并把 WPS 的 `license2.dat` 放到实际的
 `/opt/kingsoft/.auth`。secret 使用 systemd 解密时，恢复逻辑会等待对应单元。

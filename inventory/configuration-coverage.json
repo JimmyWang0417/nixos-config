@@ -2,7 +2,7 @@
   "date": "2026-11-22",
   "scope": "全部最终 Nix 包名称的配置归属与处理方式；运行时 stable 工具链单独列出，不推断当前已安装版本，也不把软件安装等同于账号登录或私人状态恢复。",
   "summary": {
-    "declared": 89,
+    "declared": 88,
     "package-defaults": 284,
     "system-component": 40,
     "desktop-defaults": 119
@@ -730,18 +730,6 @@
       "status": "package-defaults",
       "module": "modules/packages/catalog.nix",
       "note": "仓库未为此包声明独立用户偏好；使用包或所属桌面的默认行为，不声称迁移了个人状态。"
-    },
-    {
-      "name": "botmux",
-      "versions": [
-        "3.59.17"
-      ],
-      "scopes": [
-        "system"
-      ],
-      "status": "declared",
-      "module": "home/modules/apps/botmux.nix",
-      "note": "用户服务和加密bots.json恢复；不公开机器人凭据。"
     },
     {
       "name": "breath-wallpapers",
@@ -6714,6 +6702,10 @@
     {
       "name": "flatpak-kcm",
       "note": "Flatpak KCM excluded together with the unused Flatpak/Discover stack. Historical baseline retained."
+    },
+    {
+      "name": "botmux",
+      "note": "Removed the Botmux package, user service and restoration of Feishu bot credentials."
     }
   ],
   "nativeClientsUpdatedAt": "2026-11-22T14:09:10.619102+00:00"

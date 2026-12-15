@@ -316,7 +316,7 @@
   "configurationCoverage": "inventory/configuration-coverage.json",
   "auditSummary": {
     "rows": 612,
-    "configuredUniqueNames": 532,
+    "configuredUniqueNames": 531,
     "missing": [],
     "baselineStatuses": {
       "behind": 258,
@@ -337,7 +337,7 @@
       "different-version-needs-review": 1
     },
     "afterStatuses": {
-      "behind": 90,
+      "behind": 89,
       "equal": 330,
       "ahead-or-different-series": 5,
       "tag-only": 24,
@@ -359,6 +359,7 @@
     "historicalRuntimePluginDeclarations": 69,
     "removedCurrentPackageNames": [
       "X11-fonts",
+      "botmux",
       "cron",
       "discover",
       "flatpak",

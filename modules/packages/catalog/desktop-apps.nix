@@ -9,8 +9,6 @@ in
 with pkgs;
 [
   keepassxc
-  # The user unit lives in the Home Manager application modules. The package is nur-packages botmux.
-  nurPkgs.botmux
   telegram-desktop
   clash-verge-rev
   discord

@@ -10,7 +10,6 @@ let
       ./clash.nix
       ./rclone.nix
       ./jetbrains.nix
-      ./botmux.nix
       ./cc-switch.nix
     ]
     ++ [

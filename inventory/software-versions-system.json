@@ -1083,16 +1083,13 @@
           "error": null
         }
       ],
-      "notes": "",
-      "current_package_name": "botmux-3.59.17",
-      "current_name": "botmux",
+      "notes": "Removed the Botmux package, user service and restoration of Feishu bot credentials.",
+      "current_package_name": null,
+      "current_name": null,
       "identity_match": "verified",
-      "unstable_version": "3.59.17",
-      "unstable_upstream_status": "behind",
-      "current_scopes": [
-        "system"
-      ],
-      "current_attributes": []
+      "unstable_version": "",
+      "unstable_upstream_status": "removed-from-config",
+      "current_present": false
     },
     {
       "description": "All-in-One Assistant for Claude Code, Codex & Gemini CLI",

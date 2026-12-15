@@ -49,6 +49,26 @@ Dolphin 的中文位置标签，系统界面仍用中文；不覆盖个人书签
 
 Konsole、Dolphin、Kate、btop、VLC、OBS、Discord、Heroic 的安全公开偏好各自成模块，只在目标文件缺失时初始化；不复制最近文件、播放历史、账号缓存或私有安装路径。Shell 保留原 Powerlevel10k 配置，`pon` 与 Nix 下载统一使用 Clash mixed 代理 `127.0.0.1:7897`。
 
+### 桌面应用性能设置
+
+Home Manager 每次激活只同步下面的偏好。文件缺失时，CC Switch 和 Token Monitor
+沿用公开的首次启动默认值。运行中应用仍能修改设置，建议先完全退出这三个应用再切换系统代。
+
+- CC Switch 在 `~/.cc-switch/settings.json` 中开启轻量模式、显示托盘图标和关闭时最小化到托盘。
+  打开主窗口后应用可以自行退出轻量模式。
+- Token Monitor 在 `~/.config/Token Monitor/settings.json` 中设置每 5 分钟采集一次、`refreshMs = 60000`
+  和 `count` 数字动画。历史记录、用量归档、账号及额度设置保持原样。
+- ChatGPT 桌面菜单和 `chatgpt` 命令共用一个包装器。它逐行读取 `~/.config/chatgpt-flags.conf`，
+  转发 `--force-prefers-reduced-motion`，并交给 nixpkgs 启动器在 Wayland 会话中添加
+  `--ozone-platform=wayland` 和输入法参数。Xfce X11 仍可使用。GPU 加速、CPU 调度、
+  Chromium 和独立的 `codex` 命令沿用原设置。
+
+只有内容将发生变化时才在原目录保存权限为 `0600` 的隐藏备份，例如
+`.settings.json.orion-*.bak` 或 `.chatgpt-flags.conf.orion-*.bak`。备份可能包含私有数据，请勿提交。
+用 `sudo nixos-rebuild switch --flake .#orion` 部署，重新打开应用后生效。
+需撤销时先退出应用并运行 `sudo nixos-rebuild switch --rollback`，再从备份取回要撤销的字段。
+系统代回滚不会自动还原可写文件，直接覆盖整份备份会丢失备份后的其他修改。
+
 [Claude Cage](docs/claude-cage.md) 使用官方稳定版虚拟机桌面，封装 GTK/WebKit、
 QEMU/KVM 与固件路径。代理、客机准备和 Claude 登录由首次启动流程完成；
 不自动导入宿主凭据，也不随系统构建下载客机镜像。
@@ -59,7 +79,7 @@ QEMU/KVM 与固件路径。代理、客机准备和 Claude 登录由首次启动
 
 [密文说明](secrets/README.md)列出各归档。私钥留在本机，明文不进入 Git 或 Nix store。
 
-- 用户应用的 Clash、rclone、JetBrains、botmux 和 CC Switch 配置在 Home Manager 激活时安全初始化。
+- Home Manager 激活时会初始化 Clash、rclone、JetBrains、CC Switch、DSH 和 Token Monitor 的私有配置。
 - NetworkManager 系统连接和 WPS 授权文件由 root 运行时服务恢复到实际使用的位置。
 - 输入法学习数据单独恢复。既有文件、符号链接和并发产生的新数据均保留。
 - 恢复旧许可证不代表它一定适用于新版本；登录和授权仍由应用官方判断。

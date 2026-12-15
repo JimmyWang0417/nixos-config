@@ -114,6 +114,10 @@
         claude-cage-runtime =
           self.nixosConfigurations.orion.config.orion.programs.claudeCage.package.tests.runtime;
         node-xdg = import ./tests/node-xdg-check.nix { pkgs = toolsPkgs; };
+        app-preferences = import ./tests/app-preferences.nix {
+          pkgs = self.nixosConfigurations.orion.pkgs;
+          home = self.nixosConfigurations.orion.config.home-manager.users.jimmywang0417.home;
+        };
         native-clients = import ./tests/native-clients.nix {
           pkgs = self.nixosConfigurations.orion.pkgs;
           baidu = import ./packages/baidunetdisk { pkgs = self.nixosConfigurations.orion.pkgs; };

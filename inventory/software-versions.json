@@ -3,7 +3,7 @@
   "policy": "All Nix-provided system, application and manager packages plus NUR build dependencies use nixos-unstable; stable nixpkgs remains an unused explicit interface. Explicit user-requested exception: elan and rustup initialize stable upstream Lean/Rust toolchains in writable HOME at activation; those runtime toolchain versions are not locked by flake.lock and have not been observed installed.",
   "summary": {
     "rows": 612,
-    "configuredUniqueNames": 532,
+    "configuredUniqueNames": 531,
     "missing": [],
     "baselineStatuses": {
       "behind": 258,
@@ -24,7 +24,7 @@
       "different-version-needs-review": 1
     },
     "afterStatuses": {
-      "behind": 90,
+      "behind": 89,
       "equal": 330,
       "ahead-or-different-series": 5,
       "tag-only": 24,
@@ -46,6 +46,7 @@
     "historicalRuntimePluginDeclarations": 69,
     "removedCurrentPackageNames": [
       "X11-fonts",
+      "botmux",
       "cron",
       "discover",
       "flatpak",
@@ -337,19 +338,20 @@
     {
       "name": "botmux",
       "before": "3.59.17",
-      "after": "3.59.17",
+      "after": "",
       "upstream": "v3.59.27",
       "beforeStatus": "behind",
-      "afterStatus": "behind",
+      "afterStatus": "removed-from-config",
       "scope": "system",
       "urls": [
         "https://github.com/deepcoldy/botmux/releases/tag/v3.59.27"
       ],
-      "note": "",
-      "present": true,
+      "note": "Removed the Botmux package, user service and restoration of Feishu bot credentials.",
+      "present": false,
       "reports": [
         "software-versions-system.json"
-      ]
+      ],
+      "currentDeclared": false
     },
     {
       "name": "breeze",

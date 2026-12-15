@@ -24,6 +24,7 @@
       "scripts/*.py"
       "tests/*.py"
       "modules/**/*.py"
+      "home/lib/*.py"
       "home/modules/**/*.py"
     ];
   };

@@ -1,5 +1,6 @@
 {
   "language": "zh",
+  "lightweightMode": true,
   "showInTray": true,
   "minimizeToTrayOnClose": true,
   "useAppWindowControls": true,
