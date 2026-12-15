@@ -4,5 +4,4 @@
   "dsh-config-manager" # 备份、导入和同步 dsh 配置
   "dsh-ego-browser" # 浏览器自动化和观察窗
   "dsh-free-search" # 免费网页搜索
-  "dsh-ops" # Linux 上也有的文件和 PTC 工具
 ]

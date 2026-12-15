@@ -2,7 +2,7 @@
 let
   nurPkgs = inputs.nur-packages.packages.${pkgs.stdenv.hostPlatform.system};
   withOzone = import ../with-ozone.nix { inherit pkgs; };
-  baiduNetdisk = import ../../../packages/baidunetdisk { inherit pkgs; };
+  baiduNetdisk = import ../../../packages/baidunetdisk { inherit pkgs inputs; };
   qoderPkg = nurPkgs.qoder-cn;
   traePkg = nurPkgs.trae-cn;
 in
@@ -13,7 +13,7 @@ with pkgs;
   clash-verge-rev
   discord
   obsidian
-  (callPackage ../../../packages/token-monitor { })
+  paseo-desktop
   # Typora's launcher only forwards static extraFlags. It does not read
   # NIXOS_OZONE_WL. The same conditional flags as Qoder and Trae.
   (withOzone nurPkgs.typora)
@@ -27,7 +27,7 @@ with pkgs;
   libreoffice-qt
   # The FHS launcher is `baidunetdisk --no-sandbox` and ignores NIXOS_OZONE_WL.
   (withOzone baiduNetdisk)
-  (import ../../../packages/dingtalk { inherit pkgs; })
+  nur.repos.yakkhini.dingtalk
   nur.repos.novel2430.wpsoffice-365
   # ToDesk the package is installed by services.todesk (todeskd).
 ]

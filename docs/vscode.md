@@ -2,9 +2,7 @@
 
 ## 作用
 
-`home/editors.nix` 只导入三个独立模块：`home/modules/editors/vscode.nix`、`neovim.nix`、`ranger.nix`。VS Code 的程序、扩展、设置、快捷键和依赖集中在 `vscode.nix`。
-
-home-manager 启用 `programs.vscode`，包是 `pkgs.vscode`。`environment.systemPackages` 里不再放一份。已装扩展里，当前 unstable 包集有 `pkgs.vscode-extensions.<publisher>.<name>` 的，写在 `programs.vscode.profiles.default.extensions`。home-manager 把 `programs.vscode.extensions` 改到了这个名字。
+`home/editors.nix` 组合各编辑器模块。VS Code 主程序由 Home Manager 的 `programs.vscode` 安装。设置与快捷键在 `vscode.nix`，扩展来源和恢复命令在 `plugins.nix`，JetBrains 偏好在 `jetbrains.nix`。
 
 2026-11-22 对照本机实际文件：原有 26 个 settings 顶层键全部已经迁入，两个快捷键与本机相同；本机 snippets 目录为空，也没有额外 VS Code profiles。迁移没有复制认证数据、扩展缓存或机器标识。
 
@@ -40,35 +38,17 @@ LaTeX Workshop 使用`texliveSmall.withPackages` 在小型方案上增加 `latex
 - `home/modules/editors/neovim.nix` 与 `ranger.nix` 分别管理另外两个编辑器
 - `modules/packages.nix` 不再列入 `vscode`
 
-## 依赖
+## 扩展恢复
 
-扩展来自全局锁定的 nixos-unstable 包集，与 VS Code 和系统使用同一来源，不钉本机 marketplace 版本，也不跟 pre-release。`anthropic.claude-code`、`ms-vscode.cpptools`、`ms-vscode.remote-explorer`、`ms-python.vscode-pylance`、`ms-vscode-remote.remote-ssh`、`ms-vscode-remote.remote-ssh-edit` 是 unfree，沿用已经打开的 `allowUnfree`。`code` 在用户 profile 里，`rifle.conf` 仍调用它。
+[清单](../home/modules/editors/plugins.json) 分别记录启用和停用的扩展。此次核对的 45 个启用的 VS Code 扩展中，30 个由 nixpkgs 管理，另有 15 个交给官方商城。以后 flake 更新带来新包时，重算清单会自动优先选择 nixpkgs。13 条停用记录不参与安装，也不会强制修改已有用户数据库。
 
-## 未办或不迁
+`orion-editor-plugins list` 显示当前分类。关闭目标 IDE 后按需选择一个命令。
 
-2026-11-22 核对的 24 个未映射扩展如下。后来新增的 clangd 已通过锁定的 nixpkgs 声明，使扩展总数增至 33 个。列表中的 `ericsonj.verilogformat` 已有上面的可用格式化替代路径。
+| 程序 | 恢复命令 |
+| --- | --- |
+| VS Code | `orion-editor-plugins vscode` |
+| Cursor | `orion-editor-plugins cursor` |
+| IntelliJ IDEA | `orion-editor-plugins idea` |
+| PyCharm | `orion-editor-plugins pycharm` |
 
-- `affenwiesel.matlab-formatter`
-- `atomgit-cloudenv.cannlabdevspace`
-- `beardedbear.beardedicons`
-- `czhang03.unicode-math-input`
-- `dbcode.dbcode`
-- `ericadamski.carbon-now-sh`
-- `ericsonj.verilogformat`
-- `huaweicloud.developerspace`
-- `kevinrose.vsc-python-indent`
-- `kkaaddff.arkts-ets`
-- `liviuschera.noctis`
-- `mathworks.language-matlab`
-- `matthewevers.compiler-explorer`
-- `mkxml.vscode-filesize`
-- `ms-toolsai.vscode-jupyter-powertoys`
-- `ms-vscode.cpp-devtools`
-- `ms-vscode.cpptools-themes`
-- `ms-vscode.wasm-wasi-core`
-- `openai.chatgpt`
-- `openai.codex-audio`
-- `openlibing.resourcemanager`
-- `perkovec.emoji`
-- `starcatmeow.vjudge-helper`
-- `wavetrace.wavetrace`
+VS Code 和 Cursor 只补装缺失项。JetBrains 使用 IDE 自带的 `installPlugins`。新配置会初始化中文、浅色主题、VS Code 键位和各自的字体偏好，已有文件保持原样。Antigravity Hub 自带 swarm，无需另装。

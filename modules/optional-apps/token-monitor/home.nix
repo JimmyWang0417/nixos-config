@@ -5,13 +5,14 @@
   ...
 }:
 let
-  merge = import ../../lib/merge-preferences.nix { inherit lib pkgs; };
+  merge = import ../../../home/lib/merge-preferences.nix { inherit lib pkgs; };
 in
 {
   home.activation.tokenMonitorPreferences = merge {
     target = "${config.xdg.configHome}/Token Monitor/settings.json";
-    defaults = ../../assets/apps/token-monitor.json;
+    defaults = ./settings.json;
     keys = [
+      "startAtLogin"
       "collectionMode"
       "collectionIntervalMs"
       "refreshMs"

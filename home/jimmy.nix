@@ -12,7 +12,9 @@
     ./modules/shell/zsh.nix
     ./modules/apps/clash-verge.nix
     ./modules/apps/cc-switch.nix
-    ./modules/apps/token-monitor.nix
+    ./modules/apps/paseo.nix
+    ./modules/apps/browser-extensions.nix
+    ./modules/apps/opencode.nix
     ./modules/apps/chatgpt.nix
     ./modules/apps/cursor-usage.nix
     ./modules/apps/keepassxc.nix

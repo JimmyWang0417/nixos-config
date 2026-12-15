@@ -43,6 +43,9 @@
   ];
   boot.tmp.useTmpfs = true;
 
+  # Add "token-monitor" or "botmux" here for permanent installation.
+  orion.optionalApps = [ ];
+
   orion.boot = {
     enable = true;
     timeout = 10;

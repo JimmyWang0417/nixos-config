@@ -1,5 +1,7 @@
 # 2026-11-22 软件来源迁移评估
 
+本文保留迁移当日的版本和验证结果。当前版本以 `flake.lock` 与 `scripts/software-inventory.nix` 的求值为准。后续钉钉、百度网盘、Claude Cage 和 Token Monitor 已交给 flake 输入管理，详见[软件包](packages.md)。
+
 ## 决定与实施范围
 
 原配置是锁定的 NixOS 26.05 包集，加少量 unstable 和 NUR 应用。核对发现

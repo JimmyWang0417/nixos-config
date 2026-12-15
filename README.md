@@ -5,10 +5,9 @@
 ## 软件来源
 
 - 系统模块、全部 nixpkgs 软件、Home Manager、NUR 构建依赖和开发环境统一使用锁定的 `nixos-unstable`。
-- stable 输入 `nixpkgs` 和显式 `pkgsStable` 接口保留，当前功能不从中安装软件。
-- 2026-11-22 核实官方 `nixos-26.11` 与 Home Manager `release-26.11` 尚不存在，因此使用 26.11 开发线和 Home Manager master。正式分支可用后再更新保留的 stable 输入。
+- stable 输入只提供已从 unstable 移除的 GTKmm 2 配方。该库仍用全局 unstable 工具链和依赖构建。
+- 应用版本跟随 flake 输入。更新桌面软件时运行 `nix flake update nixpkgs-unstable home-manager nur nur-packages`，再执行下方验证。自定义发行包和补丁由 [nur-packages](https://github.com/JimmyWang0417/nur-packages) 维护。
 - Lean/Rust 工具链按用户要求使用 [半声明式管理](docs/toolchains.md)：管理器来自 unstable，激活时下载并写入默认 stable，编译器版本由 elan/rustup 管理。
-- 自定义 NUR 配方保留原有功能；其上游版本由各配方维护，不会因为切换 nixpkgs 自动更新。
 - `system.stateVersion` 与 `home.stateVersion` 保持 `26.05`；它们控制兼容行为，不是升级开关。
 
 [迁移评估与软件版本](docs/unstable-migration.md)记录核对方法、逐项官方依据、改善和仍有差距的包。[配置覆盖清单](inventory/configuration-coverage.json)区分已经声明的偏好、桌面集成、系统组件和使用包默认设置的项目；安装包不等于账号已登录或个人状态全部声明化。
@@ -20,7 +19,7 @@
 - `hosts/orion/`：主机名、PCI 地址、内核选择、挂载 UUID、功能组合。
 - `modules/core/`、`hardware/`、`desktop/`、`network/`、`services/`：各系统功能。
 - `modules/packages/`：纯软件清单、兼容策略、浏览器与游戏集成。
-- `modules/programs/dsh/`：DSH 选项、协调逻辑及 13 组插件，保留现有 38 个选择。
+- `modules/programs/dsh/`：DSH 选项、协调逻辑及 13 组插件，与本机 36 个插件一致。
 - `home/jimmy.nix`：用户身份和模块组合。
 - `home/modules/apps/`、`editors/`、`shell/`、`desktop/`：各应用、编辑器和桌面配置。
 - `home/fcitx5/`、`home/modules/private/`、`lib/`：输入法偏好与运行时私有数据初始化。
@@ -38,9 +37,13 @@
 [用户目录](docs/user-directories.md) 保留 Desktop、Documents、Downloads 等英文路径和
 Dolphin 的中文位置标签，系统界面仍用中文；不覆盖个人书签。
 
+## 按需安装
+
+[可选软件模块](modules/optional-apps/README.md) 保留了 Token Monitor 和 Botmux 的配置。两者默认停用。需要时在 [Orion 主机配置](hosts/orion/default.nix) 修改已有列表，例如 `orion.optionalApps = [ "token-monitor" ];`，然后按常规部署。恢复空列表即可停用。
+
 ## 编辑器与应用配置
 
-[VS Code](docs/vscode.md)已有的主题、插件偏好和快捷键均已核对迁入，并补齐中文界面、HDL 格式化/编译、C/C++、Rust、中文 LaTeX 及 Java 路径。33 个可从 nixpkgs 声明的扩展纳入模块，其余本机扩展的限制逐项列在文档中。Python 环境和 npm 依赖继续由项目选择。
+[VS Code](docs/vscode.md)已有的主题、插件偏好和快捷键均已核对迁入，并补齐中文界面、HDL 格式化/编译、C/C++、Rust、中文 LaTeX 及 Java 路径。已启用的扩展优先交给 nixpkgs，其他插件用 `orion-editor-plugins list` 查看。Python 环境和 npm 依赖继续由项目选择。
 
 [Neovim](docs/neovim.md) 保留 Coc、主题与键位，格式化、构建和运行按职责拆分；
 系统终端 `EDITOR=nvim`，图形文本默认应用仍是 Kate。
@@ -49,15 +52,15 @@ Dolphin 的中文位置标签，系统界面仍用中文；不覆盖个人书签
 
 Konsole、Dolphin、Kate、btop、VLC、OBS、Discord、Heroic 的安全公开偏好各自成模块，只在目标文件缺失时初始化；不复制最近文件、播放历史、账号缓存或私有安装路径。Shell 保留原 Powerlevel10k 配置，`pon` 与 Nix 下载统一使用 Clash mixed 代理 `127.0.0.1:7897`。
 
-### 桌面应用性能设置
+[Paseo](docs/packages.md#paseo) 沿用本机的内置守护进程和代理偏好，已有配置、插件、配对信息和项目记录保持原样。运行 `orion-paseo-plugins list` 核对三个插件来源。确认信任后，在桌面版运行时执行 `orion-paseo-plugins install` 补齐缺少的插件。
 
-Home Manager 每次激活只同步下面的偏好。文件缺失时，CC Switch 和 Token Monitor
-沿用公开的首次启动默认值。运行中应用仍能修改设置，建议先完全退出这三个应用再切换系统代。
+浏览器扩展按本机启用状态分组。运行 `orion-browser-extensions firefox`、`orion-browser-extensions chrome` 或 `orion-browser-extensions edge` 查看对应浏览器的商店链接，逐项确认安装和权限。
 
-- CC Switch 在 `~/.cc-switch/settings.json` 中开启轻量模式、显示托盘图标和关闭时最小化到托盘。
-  打开主窗口后应用可以自行退出轻量模式。
-- Token Monitor 在 `~/.config/Token Monitor/settings.json` 中设置每 5 分钟采集一次、`refreshMs = 60000`
-  和 `count` 数字动画。历史记录、用量归档、账号及额度设置保持原样。
+### 桌面应用偏好
+
+切换系统代前退出 CC Switch 和 ChatGPT，避免运行中的应用把旧值写回。
+
+- CC Switch 在 `~/.cc-switch/settings.json` 中启用轻量模式、托盘图标、关闭最小化和静默自启，关闭原生托盘菜单及应用和工具的自动更新检查。首次配置还会初始化中文、应用可见性、Konsole 和技能同步偏好。
 - ChatGPT 桌面菜单和 `chatgpt` 命令共用一个包装器。它逐行读取 `~/.config/chatgpt-flags.conf`，
   转发 `--force-prefers-reduced-motion`，并交给 nixpkgs 启动器在 Wayland 会话中添加
   `--ozone-platform=wayland` 和输入法参数。Xfce X11 仍可使用。GPU 加速、CPU 调度、
@@ -79,7 +82,7 @@ QEMU/KVM 与固件路径。代理、客机准备和 Claude 登录由首次启动
 
 [密文说明](secrets/README.md)列出各归档。私钥留在本机，明文不进入 Git 或 Nix store。
 
-- Home Manager 激活时会初始化 Clash、rclone、JetBrains、CC Switch、DSH 和 Token Monitor 的私有配置。
+- Home Manager 激活时会初始化 Clash、rclone、JetBrains、CC Switch 和 DSH 的私有配置。
 - NetworkManager 系统连接和 WPS 授权文件由 root 运行时服务恢复到实际使用的位置。
 - 输入法学习数据单独恢复。既有文件、符号链接和并发产生的新数据均保留。
 - 恢复旧许可证不代表它一定适用于新版本；登录和授权仍由应用官方判断。

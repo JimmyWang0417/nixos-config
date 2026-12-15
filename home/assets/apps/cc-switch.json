@@ -3,10 +3,21 @@
   "lightweightMode": true,
   "showInTray": true,
   "minimizeToTrayOnClose": true,
+  "nativeTrayMenu": false,
   "useAppWindowControls": true,
+  "launchOnStartup": true,
   "silentStartup": true,
+  "checkToolUpdatesOnStartup": false,
+  "autoUpdateEnabled": false,
+  "enableClaudePluginIntegration": true,
+  "enableStackMode": false,
+  "enableFailoverToggle": true,
   "showProfileSwitcher": true,
   "showProviderSearch": true,
+  "preferredTerminal": "konsole",
+  "skillSyncMethod": "symlink",
+  "skillStorageLocation": "cc_switch",
+  "backupIntervalHours": 48,
   "visibleApps": {
     "claude": true,
     "claude-desktop": false,
@@ -23,6 +34,9 @@
     "dsh": true,
     "agy": true,
     "copilot": true,
-    "workbuddy": false
+    "workbuddy": false,
+    "codebuddy": false,
+    "zcode": false,
+    "qoder": true
   }
 }

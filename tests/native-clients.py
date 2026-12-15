@@ -188,7 +188,10 @@ class NativeClientChecks(unittest.TestCase):
                 self.assertNotIn("libgtk-x11-2.0.so.0", needed)
         warnings = json.loads(os.environ["DINGTALK_KNOWN_VULNERABILITIES"])
         self.assertTrue(
-            any("OpenSSL 1.1" in warning and "EOL" in warning for warning in warnings)
+            any(
+                "OpenSSL 1.1" in warning and "end of life" in warning
+                for warning in warnings
+            )
         )
         REPORT["dingtalkSsl"] = (
             "Bundled OpenSSL 1.1.1g ABI retained and known vulnerability explicitly recorded; no claim of remediation."

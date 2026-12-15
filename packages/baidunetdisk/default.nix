@@ -1,13 +1,14 @@
-{ pkgs }:
+{ pkgs, inputs }:
 let
   inherit (pkgs) lib;
-  version = "8.9.7";
-  src = pkgs.fetchurl {
-    # Official Linux download API: /disk/cmsdata?do=client&adCode=1.
-    url = "https://pkg-ant.baidu.com/issue/netdisk/LinuxGuanjia/${version}/baidunetdisk_${version}_amd64.deb";
-    hash = "sha256-bApd9P6Q9/GqXgfppwROPk0bbMqnvqvcH3+cwl+jsxw=";
+  # The upstream FHS wrapper imports a separate legacy package set.
+  # Use its vendor payload and build the GTKmm 2 recipe with Orion's libraries.
+  inherit (pkgs.nur.repos.freegoxing.baidunetdisk) version src;
+  compatGtkmm = pkgs.callPackage "${inputs.nixpkgs}/pkgs/by-name/gt/gtkmm2/package.nix" {
+    glibmm = pkgs.glibmm_2_4;
+    cairomm = pkgs.cairomm_1_0;
+    pangomm = pkgs.pangomm_1_4;
   };
-  compatGtkmm = pkgs.callPackage ./gtkmm2.nix { };
   unwrapped = pkgs.stdenvNoCC.mkDerivation {
     pname = "baidunetdisk-unwrapped";
     inherit version src;
@@ -109,7 +110,7 @@ pkgs.buildFHSEnv {
   passthru = {
     inherit unwrapped compatGtkmm runtimeLibraries;
     officialDownloadApi = "https://pan.baidu.com/disk/cmsdata?do=client&adCode=1";
-    sourcePolicy = "Private GTKmm 2.24.5 source build; every toolchain and runtime dependency comes from caller pkgs. No older nixpkgs import.";
+    sourcePolicy = "GTKmm 2 recipe from the stable input, built with the caller's toolchain and runtime libraries.";
   };
   meta = {
     description = "Official Baidu Netdisk Linux desktop client";

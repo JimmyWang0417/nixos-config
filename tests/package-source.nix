@@ -45,6 +45,13 @@ let
   present = package: builtins.any (samePackage package) installed;
   nurPkgs = flake.inputs.nur-packages.packages.${pkgs.stdenv.hostPlatform.system};
   ccSwitch = nurPkgs.cc-switch.override { enableLinuxQuickPanelByDefault = false; };
+  baidu = import ../packages/baidunetdisk {
+    inherit pkgs;
+    inherit (flake) inputs;
+  };
+  cage = config.orion.programs.claudeCage.package;
+  followsRelease =
+    wrapped: upstream: wrapped.version == upstream.version && samePackage wrapped.src upstream.src;
   shellInputs = flake.devShells.x86_64-linux.default.nativeBuildInputs;
   checks = {
     distinctSources = stableSource != unstableSource;
@@ -67,6 +74,29 @@ let
       config.orion.programs.ccSwitch.enable
       && samePackage config.orion.programs.ccSwitch.package ccSwitch
       && present ccSwitch;
+    paseoUsesUnstable = builtins.all present [
+      unstable.paseo
+      unstable.paseo-desktop
+      unstable.cursor-cli
+      unstable.antigravity-cli
+    ];
+    optionalAppsFollowSelection =
+      let
+        selected = name: builtins.elem name config.orion.optionalApps;
+        monitor = selected "token-monitor";
+        botmux = selected "botmux";
+      in
+      (present nurPkgs.token-monitor == monitor)
+      && (present nurPkgs.botmux == botmux)
+      && ((home.home.activation ? tokenMonitorPreferences) == monitor)
+      && ((home.systemd.user.services ? botmux) == botmux)
+      && ((config.sops.secrets ? token-monitor-credentials) == (monitor && config.orion.secrets.enable))
+      && (
+        pkgs.lib.hasInfix "token-monitor-credentials" home.home.activation.privateAppConfigs.data == monitor
+      );
+    baiduUsesNurRelease = followsRelease baidu pkgs.nur.repos.freegoxing.baidunetdisk;
+    cageUsesNurRelease = followsRelease cage nurPkgs.claude-cage;
+    dingtalkUsesNurPackage = present pkgs.nur.repos.yakkhini.dingtalk;
     kernelUsesUnstable = samePackage config.boot.kernelPackages.kernel unstable.linuxPackages_6_12.kernel;
     nvidiaUsesUnstable = samePackage config.hardware.nvidia.package unstable.linuxPackages_6_12.nvidiaPackages.stable;
     systemStateVersionPreserved = config.system.stateVersion == "26.05";

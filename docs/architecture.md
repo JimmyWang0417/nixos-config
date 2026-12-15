@@ -13,7 +13,7 @@
 
 ## NixOS 模块
 
-`modules/default.nix` 只组合七个职责目录：
+`modules/default.nix` 按职责组合各目录：
 
 - `core/`：引导、区域、用户、终端编辑器默认值、Nix 设置与下载、sops 声明和系统私有配置恢复。
 - `core/nix-storage/`：历史代清理、自适应空间阈值和定期 store 去重，详见 [存储维护](nix-storage.md)。
@@ -22,12 +22,13 @@
 - `network/`：NetworkManager 与 EasyConnect 调度。
 - `services/`：按打印、设备访问、远程桌面、Flatpak 禁用策略、AppImage、调度、Docker、电源固件和 Clash Verge 等职责拆分。
 - `packages/`：软件清单、已有兼容策略以及浏览器和 Steam 的系统集成。
+- [可选软件](../modules/optional-apps/README.md) 集中保留暂时不用的包、用户模块和归档声明。主机只需在 `orion.optionalApps` 中引用名称。
 - `programs/`：需要独立行为的应用，例如 DevEco、[Claude Cage](claude-cage.md) 和 [DSH](dsh.md)。
 
 仓库根目录的 `packages/` 保存应用配方，调用方传入同一个全局 `pkgs`。
-`packages/dingtalk/` 固定官方负载并复用现有桌面包装；`packages/baidunetdisk/`
-把官方负载和必须的 GTKmm2 兼容库分开，兼容库使用当前工具链构建，不另行导入旧 nixpkgs。
-`packages/claude-cage/` 分开官方桌面负载与 QEMU/固件/工具运行路径；
+钉钉直接引用社区 NUR 包。
+`packages/baidunetdisk/` 复用社区 NUR 的官方安装包，使用全局工具链构建 GTKmm 2 兼容库。
+`packages/claude-cage/` 复用自有 NUR 的官方安装包，并补齐 Orion 所需的 QEMU 与固件路径。
 `modules/programs/claude-cage.nix` 只管理启用、包选择与可选 KVM 用户组。
 `packages/ark/` 保存 Ark 私有依赖补丁与后端包装配方；
 `modules/programs/ark.nix` 负责选项、包选择和原生插件策略，详见 [Ark](ark.md)。
@@ -41,7 +42,7 @@
 - `home/modules/apps/<app>.nix`：一个应用的自启动、用户服务或偏好。
 - `home/modules/development/`：独立的 elan、rustup 半声明式管理，激活时安装并记录 stable 工具链；
   `node/` 分开管理 Node/npm 环境、shell PATH 和保留现有状态的迁移逻辑。
-- `home/modules/editors/`：Neovim、ranger、VS Code；`home/editors.nix` 是组合入口，原始文件保留在 `home/nvim/`、`home/ranger/`、`home/vscode/`。
+- `home/modules/editors/`：Neovim、ranger、VS Code、JetBrains 和插件清单。`home/editors.nix` 是组合入口，原始文件保留在 `home/nvim/`、`home/ranger/`、`home/vscode/`。
   Neovim 的 `commands/` 再按格式化、构建、运行及通用进程处理拆分；
   Ranger 将预览依赖放进自身包装器，rc、打开规则、预览脚本各管一项职责。
 - `home/modules/shell/zsh.nix`：shell、代理快捷命令和提示符；公开资源位于 `home/assets/shell/`。

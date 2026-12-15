@@ -8,6 +8,12 @@ with pkgs;
   pkg-config
   ninja
   nodejs
+  paseo
+  code-cursor
+  cursor-cli
+  antigravity-hub
+  antigravity-cli
+  opencode
   bubblewrap
   python3
   conda

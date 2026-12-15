@@ -9,5 +9,6 @@
     ./services
     ./packages
     ./programs
+    ./optional-apps
   ];
 }

@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -12,7 +13,10 @@ in
     enable = lib.mkEnableOption "the official Claude Cage VM desktop environment";
     package = lib.mkOption {
       type = lib.types.package;
-      default = import ../../packages/claude-cage { inherit pkgs; };
+      default = import ../../packages/claude-cage {
+        inherit pkgs;
+        cage = inputs.nur-packages.packages.${pkgs.stdenv.hostPlatform.system}.claude-cage;
+      };
       description = "Official stable desktop bundle with host dependencies from the global package set.";
     };
     users = lib.mkOption {

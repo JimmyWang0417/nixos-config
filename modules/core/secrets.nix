@@ -7,7 +7,8 @@
 let
   cfg = config.orion.secrets;
   secretsDir = ../../secrets;
-  archives = lib.mapAttrs' (file: _: lib.nameValuePair (lib.removeSuffix ".sops" file) file) (
+  archives = builtins.removeAttrs discovered cfg.inactiveArchives;
+  discovered = lib.mapAttrs' (file: _: lib.nameValuePair (lib.removeSuffix ".sops" file) file) (
     lib.filterAttrs (file: type: type == "regular" && lib.hasSuffix ".sops" file) (
       builtins.readDir secretsDir
     )
@@ -22,6 +23,11 @@ let
   '';
 in
 {
+  options.orion.secrets.inactiveArchives = lib.mkOption {
+    type = lib.types.listOf lib.types.str;
+    default = [ ];
+    description = "Encrypted archives to keep out of runtime decryption.";
+  };
   options.orion.secrets.enable = lib.mkEnableOption "sops-nix age decryption";
 
   config = lib.mkIf cfg.enable {

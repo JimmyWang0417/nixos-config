@@ -1,18 +1,8 @@
 # 百度网盘官方桌面客户端
 
-保留百度官方 Linux 客户端及其登录、上传下载、分享和传输功能，不用网页、
-第三方 PCS 或 Flatpak 替代。2026-11-22 核对官方页面实际调用的
-[下载接口](https://pan.baidu.com/disk/cmsdata?do=client&adCode=1)，Linux 为
-8.9.7，发布时间 2026-10-27。版本与现有 NUR 包相同，本次改善的是依赖来源和封装。
+`packages/baidunetdisk/default.nix` 从 `nur.repos.freegoxing.baidunetdisk` 取得版本及已校验的官方 DEB，随 `nur` 输入更新。Plasma Wayland 通过 `with-ozone.nix` 传递窗口及输入法参数，Xfce X11 不添加这些参数。
 
-`packages/baidunetdisk/default.nix` 从百度 HTTPS 地址取得原版 `.deb`，使用固定
-SHA-256 校验，保留官方文件内容。系统清单仍通过既有 `with-ozone.nix` 为
-Plasma Wayland 传递窗口及输入法参数，Xfce X11 不添加这些参数。
-
-旧 NUR 配方为 GTKmm 2 再次导入一个旧 nixpkgs 修订。新配方不再导入另一套
-nixpkgs：FHS 环境的库、glibc、libstdc++ 和构建工具都来自传入的全局 unstable
-`pkgs`；唯一补充的本地配方是 `gtkmm2.nix`，从 GNOME 上游源码构建 GTKmm
-2.24.5，依赖同一包集中的 GTK2、glibmm 2.4、atkmm、cairomm 1.0 和 pangomm 1.4。
+社区包的 FHS 封装会另外导入旧版 nixpkgs。Orion 只取它的安装包，使用全局 unstable 库构建 FHS 环境。GTKmm 2 已从 unstable 移除，因此复用 flake 中 stable 输入的配方文本，通过全局 `pkgs.callPackage` 提供编译器、GTK2、glibmm、cairomm 和 pangomm。运行闭包不混入 stable 构建产物。
 
 这层兼容不能直接删掉：官方 `.deb` 声明依赖 `libgtkmm-2.4-1v5`，其
 `libbrowserengine.so` 的 ELF NEEDED 项确实包含 GTKmm、GDKmm 和 GTK2。
@@ -29,7 +19,7 @@ FHS 库目录、托盘与输入模块，以及运行时闭包是否再次引入�
 检查不会登录账号、启动 GUI 或读写网盘数据；实际传输、托盘菜单与中文输入仍需
 在安装后的 Plasma/Xfce 会话中验证。
 
-本次已构建完整 FHS 包与 GTKmm（含其上游检查），并用固定的 Nix glibc loader
+早期迁移时已构建完整 FHS 包与 GTKmm（含其上游检查），并用固定的 Nix glibc loader
 只读解析 18 个客户端运行 ELF、3 个 fcitx GTK 模块和 GTK3 托盘库，均通过。
 386 个运行闭包路径中只出现当前 glibc 2.44、GCC 16 运行库，没有旧 nixpkgs
 源码树。随官方包保留的 `node_gyp_bins/python3` 是 Python 3.6 构建工具残留，

@@ -67,6 +67,10 @@ let
       cage-firmware = p.OVMF;
     }
   );
+  baidunetdisk = import ../packages/baidunetdisk {
+    inherit (flake) inputs;
+    pkgs = p;
+  };
   extras = {
     inherit (u)
       typora
@@ -75,8 +79,8 @@ let
       deveco-studio
       docker-easyconnect
       ;
-    baidunetdisk = import ../packages/baidunetdisk { pkgs = p; };
-    baidu-gtkmm2 = (import ../packages/baidunetdisk { pkgs = p; }).compatGtkmm;
+    inherit baidunetdisk;
+    baidu-gtkmm2 = baidunetdisk.compatGtkmm;
     inherit (p.python3Packages)
       pip
       fastapi

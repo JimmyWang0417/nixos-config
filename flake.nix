@@ -17,9 +17,8 @@
   };
 
   inputs = {
-    # Stable is retained as an explicit opt-in source only. On 2026-11-22
-    # nixos-26.11 is not published; move this to it once the branch exists.
-    # Runtime packages and NixOS modules all use nixpkgs-unstable below.
+    # Only reuse the GTKmm 2 expression removed from unstable. Orion provides
+    # all build and runtime dependencies from its global unstable package set.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
     home-manager.url = "github:nix-community/home-manager/master";
@@ -51,10 +50,10 @@
     nur.url = "github:nix-community/NUR";
     nur.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
-    # DedSec, Tela, WhiteSur, Typora, Qoder CN, Trae CN, DevEco, and CC Switch.
-    # Daily rev bumps stay in nur-packages.
+    # Custom packages, patches and their release updates live in nur-packages.
     nur-packages.url = "github:JimmyWang0417/nur-packages";
     nur-packages.inputs.nixpkgs.follows = "nixpkgs-unstable";
+
   };
 
   outputs =
@@ -116,12 +115,19 @@
         node-xdg = import ./tests/node-xdg-check.nix { pkgs = toolsPkgs; };
         app-preferences = import ./tests/app-preferences.nix {
           pkgs = self.nixosConfigurations.orion.pkgs;
-          home = self.nixosConfigurations.orion.config.home-manager.users.jimmywang0417.home;
+          # Exercise archived preferences only in an isolated test profile.
+          home =
+            (self.nixosConfigurations.orion.extendModules {
+              modules = [ { orion.optionalApps = [ "token-monitor" ]; } ];
+            }).config.home-manager.users.jimmywang0417.home;
         };
         native-clients = import ./tests/native-clients.nix {
           pkgs = self.nixosConfigurations.orion.pkgs;
-          baidu = import ./packages/baidunetdisk { pkgs = self.nixosConfigurations.orion.pkgs; };
-          dingtalk = import ./packages/dingtalk { pkgs = self.nixosConfigurations.orion.pkgs; };
+          baidu = import ./packages/baidunetdisk {
+            inherit inputs;
+            pkgs = self.nixosConfigurations.orion.pkgs;
+          };
+          dingtalk = self.nixosConfigurations.orion.pkgs.nur.repos.yakkhini.dingtalk;
         };
         neovim-commands = import ./tests/neovim.nix { pkgs = toolsPkgs; };
         ranger-previews = import ./tests/ranger.nix { pkgs = toolsPkgs; };

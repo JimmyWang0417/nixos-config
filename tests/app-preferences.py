@@ -14,12 +14,24 @@ os.environ["HOME"] = str(home)
 os.environ["XDG_CONFIG_HOME"] = str(home / ".config")
 os.environ["XDG_CACHE_HOME"] = str(home / ".cache")
 cc = home / ".cc-switch/settings.json"
+paseo = home / ".paseo/config.json"
+desktop = home / ".config/Paseo/desktop-settings.json"
 monitor = home / ".config/Token Monitor/settings.json"
 flags = home / ".config/chatgpt-flags.conf"
 expected = {
-    cc: {"lightweightMode": True, "showInTray": True, "minimizeToTrayOnClose": True},
+    cc: {
+        "lightweightMode": True,
+        "showInTray": True,
+        "minimizeToTrayOnClose": True,
+        "nativeTrayMenu": False,
+        "launchOnStartup": True,
+        "silentStartup": True,
+        "checkToolUpdatesOnStartup": False,
+        "autoUpdateEnabled": False,
+    },
     monitor: {
-        "collectionMode": "interval",
+        "startAtLogin": False,
+        "collectionMode": "smart",
         "collectionIntervalMs": 300000,
         "refreshMs": 60000,
         "tokenNumberAnimation": "count",
@@ -38,8 +50,21 @@ def backups(path):
 apply()
 for path, prefs in expected.items():
     assert json.loads(path.read_bytes()).items() >= prefs.items()
-assert json.loads(cc.read_bytes())["silentStartup"] is True
+switch = json.loads(cc.read_bytes())
+assert switch["preferredTerminal"] == "konsole"
+assert switch["visibleApps"]["qoder"] is True
+assert switch["visibleApps"]["codebuddy"] is False
+assert switch["visibleApps"]["zcode"] is False
 assert json.loads(monitor.read_bytes())["historyEnabled"] is True
+assert json.loads(monitor.read_bytes())["hiddenHomeModules"] == "tool,device"
+daemon = json.loads(paseo.read_bytes())
+assert daemon["daemon"]["listen"] == "127.0.0.1:6767"
+assert daemon["agents"]["providers"]["cursor"]["command"] == ["cursor-agent", "acp"]
+assert "plugins" not in daemon
+assert json.loads(desktop.read_bytes())["settings"]["daemon"] == {
+    "manageBuiltInDaemon": True,
+    "keepRunningAfterQuit": False,
+}
 assert flags.read_text().splitlines() == [
     "--ozone-platform=wayland",
     "--force-prefers-reduced-motion",
@@ -47,6 +72,8 @@ assert flags.read_text().splitlines() == [
 assert not any(backups(p) for p in (cc, monitor, flags))
 
 # No public seed keys should leak into an existing partial configuration.
+paseo.write_bytes(b'{"plugins":{"local":{"path":"custom"}}}')
+desktop.write_bytes(b'{"settings":{"notifications":{"playSound":false}}}')
 other = {
     cc: {"sync": {"sessions": [1, 2]}, "language": "en", "providers": ["本地"]},
     monitor: {"historyEnabled": False, "limitsEnabled": False, "archive": [1, 2]},
@@ -58,6 +85,8 @@ flags.write_bytes(
 )
 originals = {p: p.read_bytes() for p in (cc, monitor, flags)}
 apply()
+assert paseo.read_bytes() == b'{"plugins":{"local":{"path":"custom"}}}'
+assert desktop.read_bytes() == b'{"settings":{"notifications":{"playSound":false}}}'
 for path, prefs in expected.items():
     actual = json.loads(path.read_bytes())
     assert actual == other[path] | prefs

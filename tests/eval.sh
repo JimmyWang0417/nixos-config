@@ -12,6 +12,10 @@ echo "== nix --version =="
 nix --version
 
 echo "== package sources and migration invariants =="
+if grep -REn --include='*.nix' '^[[:space:]]*(version|rev|hash|sha256)[[:space:]]*=[[:space:]]*"(v?[0-9]|sha256[-:])' packages modules home/modules; then
+  echo "Keep application releases and source hashes in the upstream flake or nur-packages." >&2
+  exit 1
+fi
 nix eval --impure --json --no-update-lock-file --show-trace --file tests/package-source.nix
 echo
 

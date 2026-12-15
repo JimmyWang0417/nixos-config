@@ -8,6 +8,7 @@ let
     ${builtins.replaceStrings [ "${home.homeDirectory}/" ] [ "" ] (
       lib.concatMapStringsSep "\n" (name: home.activation.${name}.data) [
         "ccSwitchPreferences"
+        "paseoPreferences"
         "tokenMonitorPreferences"
         "chatgptPreferences"
       ]

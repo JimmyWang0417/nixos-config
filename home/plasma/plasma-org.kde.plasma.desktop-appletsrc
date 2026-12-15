@@ -52,7 +52,7 @@ immutability=1
 plugin=org.kde.plasma.icontasks
 
 [Containments][2][Applets][4][Configuration][General]
-launchers=applications:org.kde.konsole.desktop,preferred://filemanager,applications:CC Switch.desktop,applications:firefox.desktop,applications:clash-verge.desktop,applications:code.desktop,applications:org.kde.elisa.desktop,applications:lemon-lime.desktop,applications:pycharm.desktop,applications:idea.desktop,applications:systemsettings.desktop,applications:org.keepassxc.KeePassXC.desktop
+launchers=applications:org.kde.konsole.desktop,preferred://filemanager,applications:CC Switch.desktop,applications:firefox.desktop,applications:clash-verge.desktop,applications:code.desktop,applications:org.kde.elisa.desktop,applications:lemon-lime.desktop,applications:org.keepassxc.KeePassXC.desktop,applications:pycharm.desktop,applications:idea.desktop,applications:systemsettings.desktop
 
 [Containments][2][Applets][52]
 immutability=1
@@ -205,9 +205,13 @@ plugin=org.kde.plasma.battery
 immutability=1
 plugin=org.kde.plasma.weather
 
+[Containments][27][Applets][33][Applets][60]
+immutability=1
+plugin=org.kde.plasma.dwellclicker
+
 [Containments][27][Applets][33][General]
-extraItems=org.kde.kdeconnect,org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.bluetooth,org.kde.plasma.brightness,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.keyboardindicator,org.kde.plasma.keyboardlayout,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.networkmanagement,org.kde.plasma.notifications,org.kde.plasma.printmanager,org.kde.plasma.volume,org.kde.plasma.weather
-knownItems=org.kde.kdeconnect,org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.bluetooth,org.kde.plasma.brightness,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.keyboardindicator,org.kde.plasma.keyboardlayout,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.networkmanagement,org.kde.plasma.notifications,org.kde.plasma.printmanager,org.kde.plasma.volume,org.kde.plasma.weather
+extraItems=org.kde.kdeconnect,org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.bluetooth,org.kde.plasma.brightness,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.keyboardindicator,org.kde.plasma.keyboardlayout,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.networkmanagement,org.kde.plasma.notifications,org.kde.plasma.printmanager,org.kde.plasma.volume,org.kde.plasma.weather,org.kde.plasma.dwellclicker
+knownItems=org.kde.kdeconnect,org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.bluetooth,org.kde.plasma.brightness,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.keyboardindicator,org.kde.plasma.keyboardlayout,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.networkmanagement,org.kde.plasma.notifications,org.kde.plasma.printmanager,org.kde.plasma.volume,org.kde.plasma.weather,org.kde.plasma.dwellclicker
 
 [Containments][27][Applets][50]
 immutability=1

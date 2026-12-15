@@ -17,6 +17,11 @@ lib.mkIf cfg.enable {
       "lightweightMode"
       "showInTray"
       "minimizeToTrayOnClose"
+      "nativeTrayMenu"
+      "launchOnStartup"
+      "silentStartup"
+      "checkToolUpdatesOnStartup"
+      "autoUpdateEnabled"
     ];
   };
 

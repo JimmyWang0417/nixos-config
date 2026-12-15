@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "daemon": {
+    "listen": "127.0.0.1:6767",
+    "autoArchiveAfterMerge": true,
+    "cors": {
+      "allowedOrigins": [
+        "https://app.paseo.sh"
+      ]
+    },
+    "relay": {
+      "enabled": true
+    }
+  },
+  "app": {
+    "baseUrl": "https://app.paseo.sh"
+  },
+  "pluginsEnabled": true,
+  "agents": {
+    "providers": {
+      "cursor": {
+        "extends": "acp",
+        "label": "Cursor",
+        "description": "Cursor's coding agent",
+        "command": [
+          "cursor-agent",
+          "acp"
+        ],
+        "env": {}
+      },
+      "muse": {
+        "enabled": false
+      },
+      "pi": {
+        "enabled": false
+      },
+      "opencode": {
+        "enabled": false
+      },
+      "claude": {
+        "enabled": true
+      }
+    }
+  }
+}

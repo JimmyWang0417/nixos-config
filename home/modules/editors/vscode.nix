@@ -65,41 +65,7 @@ in
         ];
       };
       keybindings = ../../vscode/keybindings.json;
-      extensions = with pkgs.vscode-extensions; [
-        anthropic.claude-code
-        bierner.markdown-preview-github-styles
-        catppuccin.catppuccin-vsc-icons
-        dbaeumer.vscode-eslint
-        esbenp.prettier-vscode
-        firefox-devtools.vscode-firefox-debug
-        github.vscode-github-actions
-        james-yu.latex-workshop
-        llvm-vs-code-extensions.vscode-clangd
-        ms-ceintl.vscode-language-pack-zh-hans
-        ms-python.isort
-        ms-python.python
-        ms-python.vscode-pylance
-        ms-python.vscode-python-envs
-        ms-toolsai.jupyter
-        ms-toolsai.jupyter-keymap
-        ms-toolsai.jupyter-renderers
-        ms-toolsai.vscode-jupyter-cell-tags
-        ms-toolsai.vscode-jupyter-slideshow
-        ms-vscode.cmake-tools
-        ms-vscode.cpptools
-        ms-vscode.cpptools-extension-pack
-        ms-vscode.hexeditor
-        ms-vscode.remote-explorer
-        ms-vscode-remote.remote-ssh
-        ms-vscode-remote.remote-ssh-edit
-        mshr-h.veriloghdl
-        myriad-dreamin.tinymist
-        oracle.oracle-java
-        rust-lang.rust-analyzer
-        shd101wyy.markdown-preview-enhanced
-        teabyii.ayu
-        yzhang.markdown-all-in-one
-      ];
+      # plugins.nix resolves enabled IDs against this same nixpkgs.
     };
   };
 }
