@@ -3,7 +3,8 @@
 files:
 lib.hm.dag.entryAfter [ "writeBoundary" "privateAppConfigs" ] ''
   export ORION_SEED_FILES=${
-    lib.escapeShellArg (builtins.toJSON (lib.mapAttrs (_: source: toString source) files))
+    # Interpolate paths so each seed is a real store dependency in a sandbox.
+    lib.escapeShellArg (builtins.toJSON (lib.mapAttrs (_: source: "${source}") files))
   }
   run ${pkgs.python3}/bin/python3 - <<'PY'
   import json, os, pathlib
